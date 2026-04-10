@@ -1,47 +1,47 @@
-Feature: End to End automation of The Internet application
+Feature: End to End Automation of The Internet Application
 
     Background:
-        Given User launches the browser
-        And User opens the application "https://the-internet.herokuapp.com"
+        Given User launches browser
+        And User opens application
 
-    Scenario: Verify page title
-        Then User should see page title containing "The Internet"
+    Scenario: Verify Page Title
+        Then User should see correct page title
 
-    Scenario: Verify login functionality
-        When User navigates to Form Authentication page
-        And User logs in with username "tomsmith" and password "SuperSecretPassword!"
-        Then User should see login success message
+    Scenario: Verify Login Functionality
+        When User navigates to login page
+        And User enters valid credentials
+        Then User should be logged in successfully
 
-    Scenario: Dynamic loading
-        When User navigates to Dynamic Loading page
-        And User starts loading example
-        Then User should see "Hello World!"
+    Scenario: Verify Dynamic Loading
+        When User navigates to dynamic loading page
+        And User starts dynamic loading
+        Then User should see dynamic loading text
 
-    Scenario: Dropdown selection
-        When User navigates to Dropdown page
-        And User selects option "2"
-        Then Option "2" should be selected
+    Scenario: Verify Dropdown Selection
+        When User navigates to dropdown page
+        And User selects dropdown option
+        Then Dropdown option should be selected
 
-    Scenario: Checkbox selection
-        When User navigates to Checkboxes page
+    Scenario: Verify Checkboxes
+        When User navigates to checkboxes page
         Then All checkboxes should be selected
 
-    Scenario: Multiple window handling
+    Scenario: Verify Multiple Window Handling
         When User handles multiple windows
         Then User should return to parent window
 
-    Scenario: Iframe interaction
-        When User enters "Hello iframe" in iframe
-        Then Text should be entered successfully
+    Scenario: Verify Iframe Interaction
+        When User enters text in iframe
+        Then Text should be entered in iframe
 
-    Scenario: JavaScript alert
-        When User handles JavaScript alert
+    Scenario: Verify JavaScript Alert
+        When User triggers JavaScript alert
         Then Alert should be accepted
 
-    Scenario: Data table validation
-        When User checks due amount "$50.00"
-        Then Amount should be present in table
+    Scenario: Verify Data Table Content
+        When User checks table data
+        Then Required data should be present in table
 
-    Scenario: Add/Remove elements
-        When User adds elements
-        Then Elements should be removed successfully
+    Scenario: Verify Add Remove Elements
+        When User adds and removes elements
+        Then Elements should be handled correctly
