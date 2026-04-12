@@ -9,7 +9,7 @@ public final class DriverManager {
 
     private static final ThreadLocal<WebDriver> driver = new ThreadLocal<>();
 
-    public static WebDriver getDriver() {
+    public static WebDriver getDriverIfExists() {
         if (driver.get() == null) {
             driver.set(new ChromeDriver());
             driver.get().manage().window().maximize();

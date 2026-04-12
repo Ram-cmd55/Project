@@ -13,7 +13,7 @@ public class Steps {
 
     @Given("User launches browser")
     public void user_launches_browser() {
-        page = new LoginPage(DriverManager.getDriver());
+        page = new LoginPage(DriverManager.getDriverIfExists());
     }
 
     @Given("User opens application")
@@ -25,7 +25,7 @@ public class Steps {
     @Then("User should see correct page title")
     public void verify_page_title() {
         Assert.assertTrue(
-                DriverManager.getDriver().getTitle()
+                DriverManager.getDriverIfExists().getTitle()
                         .contains(JsonReader.get("app","title")),
                 "Page title mismatch"
         );
@@ -53,7 +53,6 @@ public class Steps {
 
     @When("User navigates to dynamic loading page")
     public void navigate_to_dynamic_loading_page() {
-        // handled in page method
     }
 
     @When("User starts dynamic loading")

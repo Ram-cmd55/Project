@@ -13,13 +13,12 @@ import org.testng.annotations.DataProvider;
                 "io.qameta.allure.cucumber7jvm.AllureCucumber7Jvm"
         }
 //        monochrome = true
-
 )
 
 public class TestRunner extends AbstractTestNGCucumberTests {
 
         @Override
-        @DataProvider(name = "scenarios")
+        @DataProvider(name = "scenarios", parallel = true)
         public Object[][] scenarios() {
                 return super.scenarios();
         }

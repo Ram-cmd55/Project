@@ -5,41 +5,57 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 import java.io.InputStream;
 
-public class JsonReader {
+public final class JsonReader {
 
-    private static JsonNode data;
+    private static volatile JsonNode data;
 
     private JsonReader() {
-        // prevent instantiation
+
     }
 
-    private static void loadJsonIfRequired() {
-        if (data != null) return;
+    private static void loadJson() {
+        if (data != null) {
+            return;
+        }
 
-        try {
-            ObjectMapper mapper = new ObjectMapper();
+        synchronized (JsonReader.class) {
+            if (data == null) {
+                try {
+                    ObjectMapper mapper = new ObjectMapper();
 
-            InputStream inputStream = JsonReader.class
-                    .getClassLoader()
-                    .getResourceAsStream("testdata/testdata.json");
+                    InputStream inputStream =
+                            JsonReader.class.getClassLoader()
+                                    .getResourceAsStream("testdata/testdata.json");
 
-            if (inputStream == null) {
-                throw new RuntimeException(
-                        "❌ testdata/testdata.json NOT FOUND in classpath.\n" +
-                                "✅ Ensure file is under src/test/resources/testdata/\n" +
-                                "✅ Ensure src/test/resources is marked as Test Resources Root"
-                );
+                    if (inputStream == null) {
+                        throw new RuntimeException(
+                                "testdata/testdata.json file NOT found in classpath"
+                        );
+                    }
+
+                    data = mapper.readTree(inputStream);
+
+                } catch (Exception e) {
+                    throw new RuntimeException(
+                            "Failed to load test data JSON", e
+                    );
+                }
             }
-
-            data = mapper.readTree(inputStream);
-
-        } catch (Exception e) {
-            throw new RuntimeException("❌ Failed to load JSON test data", e);
         }
     }
 
     public static String get(String section, String key) {
-        loadJsonIfRequired();
-        return data.get(section).get(key).asText();
+        loadJson();
+
+        JsonNode sectionNode = data.path(section);
+        JsonNode valueNode = sectionNode.path(key);
+
+        if (valueNode.isMissingNode()) {
+            throw new RuntimeException(
+                    "Missing test data for [" + section + " -> " + key + "]"
+            );
+        }
+
+        return valueNode.asText();
     }
 }
