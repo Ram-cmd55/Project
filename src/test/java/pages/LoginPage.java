@@ -55,7 +55,7 @@ public class LoginPage extends BasePage {
         ).isDisplayed();
     }
     private By checkboxLink = By.linkText("Checkboxes");
-    private By checkboxes = By.cssSelector("input[type='checkbox']");
+    private By checkboxes = By.xpath("//div[@id='checkboxes']//input[@type='checkbox']");
 
     public boolean selectAllCheckboxes() {
         click(checkboxLink);
